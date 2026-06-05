@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///Users/guillermovaldezsolis/Downloads/nayarhub-pitch.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NayarHub AI Lab</title>
+<link href="./NayarHub AI Lab_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0f0f0d;
+    --paper:   #f4f1eb;
+    --warm:    #e8e2d6;
+    --rule:    #c8bfb0;
+    --accent:  #2a4d3e;
+    --dim:     #7a7060;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Page shell ─────────────────────────────────── */
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+  }
+
+  /* ── Header ─────────────────────────────────────── */
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 72px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    animation: up 0.7s ease forwards 0.1s;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .brand-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+
+  .date-stamp {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  /* ── Sections ────────────────────────────────────── */
+  .section {
+    opacity: 0;
+    animation: up 0.65s ease forwards;
+  }
+
+  .s1 { animation-delay: 0.25s; }
+  .s2 { animation-delay: 0.40s; }
+  .s3 { animation-delay: 0.55s; }
+  .s4 { animation-delay: 0.70s; }
+  .s5 { animation-delay: 0.85s; }
+  .s6 { animation-delay: 1.00s; }
+  .s7 { animation-delay: 1.15s; }
+
+  /* ── Typography ──────────────────────────────────── */
+  .lede {
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 48px;
+    letter-spacing: 0.01em;
+  }
+
+  .lede em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #2a2820;
+    margin-bottom: 20px;
+  }
+
+  /* ── Divider ─────────────────────────────────────── */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--rule);
+    margin: 48px 0;
+  }
+
+  /* ── Pull quote / question ───────────────────────── */
+  .question {
+    font-size: 1.45rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--accent);
+    padding: 28px 0 28px 24px;
+    border-left: 2px solid var(--accent);
+    margin: 40px 0 44px;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Negative list (what we are NOT) ────────────── */
+  .not-list {
+    list-style: none;
+    margin: 28px 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .not-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .not-list li::before {
+    content: '×';
+    color: var(--rule);
+    font-size: 1rem;
+    font-family: serif;
+    flex-shrink: 0;
+  }
+
+  /* ── What we ARE ─────────────────────────────────── */
+  .is-statement {
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 8px 0 36px;
+    padding-left: 0;
+  }
+
+  /* ── Principles grid ─────────────────────────────── */
+  .principles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 36px 0;
+    border: 1px solid var(--rule);
+  }
+
+  .principle {
+    padding: 20px 22px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .principle:nth-child(2n) { border-right: none; }
+  .principle:nth-last-child(-n+2) { border-bottom: none; }
+
+  .principle-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+
+  .principle-value {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* ── Negative principles (without) ──────────────── */
+  .without-list {
+    list-style: none;
+    margin: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .without-list li {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #2a2820;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .without-list li::before {
+    content: '—';
+    color: var(--rule);
+    flex-shrink: 0;
+  }
+
+  /* ── Closing ─────────────────────────────────────── */
+  .closing {
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .closing-line {
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .closing-line strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ── Footer ──────────────────────────────────────── */
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--warm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: up 0.6s ease forwards 1.4s;
+  }
+
+  .footer-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rule);
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--rule);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Animation ───────────────────────────────────── */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Print ───────────────────────────────────────── */
+  @media print {
+    body { background: white; }
+    * { animation: none !important; opacity: 1 !important; }
+    .page { padding: 40px 24px; }
+  }
+
+  /* ── Mobile ──────────────────────────────────────── */
+  @media (max-width: 520px) {
+    .page { padding: 48px 24px 80px; }
+    .lede { font-size: 1.45rem; }
+    .principles { grid-template-columns: 1fr; }
+    .principle:nth-child(n) { border-right: none; border-bottom: 1px solid var(--rule); }
+    .principle:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand">
+      <span class="brand-name">NayarHub AI Lab</span>
+      <span class="brand-sub">Documento interno · Propuesta de relanzamiento</span>
+    </div>
+    <div class="date-stamp">Tepic, Nayarit<br>Junio 2026</div>
+  </header>
+
+  <!-- 1 -->
+  <div class="section s1">
+    <p class="lede">Hace unos meses nos reuníamos para aprender sobre inteligencia artificial.<br>
+    <em>Hoy ya no estamos aprendiendo qué es la IA.</em></p>
+
+    <p>Cada uno la está usando, construyendo o implementando en distintos contextos.</p>
+
+    <p>La pregunta es otra:</p>
+  </div>
+
+  <!-- Pull quote -->
+  <div class="section s2">
+    <blockquote class="question">
+      ¿Qué podríamos construir juntos que no podríamos construir solos?
+    </blockquote>
+  </div>
+
+  <!-- 2 -->
+  <div class="section s3">
+    <p>NayarHub AI Lab nace para responder esa pregunta.</p>
+
+    <ul class="not-list">
+      <li>No es una comunidad</li>
+      <li>No es un ciclo de conferencias</li>
+      <li>No es un grupo para compartir noticias</li>
+    </ul>
+
+    <p class="is-statement">Es un grupo de trabajo.</p>
+
+    <p>Un espacio donde personas con capacidades distintas colaboran para desarrollar soluciones de inteligencia artificial aplicadas a problemas reales de empresas en Nayarit.</p>
+  </div>
+
+  <div class="divider section s4"></div>
+
+  <!-- 3 -->
+  <div class="section s4">
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-label">Tamaño</div>
+        <div class="principle-value">Pocas personas</div>
+      </div>
+      <div class="principle">
+        <div class="principle-label">Alcance</div>
+        <div class="principle-value">Pocos proyectos</div>
+      </div>
+      <div class="principle">
+        <div class="principle-label">Energía</div>
+        <div class="principle-value">Mucho enfoque</div>
+      </div>
+      <div class="principle">
+        <div class="principle-label">Criterio</div>
+        <div class="principle-value">Resultados reales</div>
+      </div>
+    </div>
+
+    <ul class="without-list">
+      <li>Sin protagonismos</li>
+      <li>Sin dispersión</li>
+      <li>Sin reuniones por reunirse</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="section s5">
+    <p>Si logramos construir proyectos que generen resultados reales, creceremos sobre esa base.</p>
+    <p>Si no, habremos aprendido algo valioso construyendo, no solamente hablando.</p>
+  </div>
+
+  <!-- Closing -->
+  <div class="section s6 closing">
+    <p class="closing-line">La invitación es simple: dejar de imaginar lo que la IA puede hacer por Nayarit y <strong>empezar a construirlo.</strong></p>
+  </div>
+
+  <footer>
+    <span class="footer-brand">NayarHub AI Lab</span>
+    <span class="footer-note">Documento de trabajo · Uso interno</span>
+  </footer>
+
+</div>
+
+
+</body></html>
